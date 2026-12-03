@@ -1,0 +1,11 @@
+digraph M {
+ graph [bgcolor="white", rankdir=TB, pad=.25, nodesep=.25, ranksep=.65, label="CMA | Modelo lógico simplificado", labelloc=t, fontsize=23, fontname="DejaVu Sans"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#386078", fillcolor="#EAF3F8", margin=".18,.13"];
+ edge [color="#526B7A", fontname="DejaVu Sans", fontsize=11];
+ a [label="ATIVO\nPK id_ativo\nTipo · localização · criticidade\nModelo · redundância\nIntervalo de comunicação", fillcolor="#D8EEE7"];
+ m [label="MEDIÇÃO\nPK id_medicao\nFK id_ativo\nTempo · métrica · valor\nUnidade · qualidade · origem"];
+ l [label="ALARME\nPK id_alarme\nFK id_ativo\nCódigo · severidade\nInício · fim · status"];
+ h [label="MANUTENÇÃO\nPK id_manutencao\nFK id_ativo\nJanela planejada · datas · tipo\nDescrição · resultado"];
+ v [label="AVALIAÇÃO\nPK id_avaliacao\nFK id_ativo\nTempo · H · condição · R\nEstado da comunicação\nPrioridade · motivo · versão"];
+ a->m [label="1 : N"]; a->l [label="1 : N"]; a->h [label="1 : N"]; a->v [label="1 : N"];
+}

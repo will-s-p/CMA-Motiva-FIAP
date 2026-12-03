@@ -1,0 +1,4 @@
+id_ativo,data_hora_utc,estado,disponibilidade_pct,alarmes_leves,alarmes_graves,alarmes_criticos,alarme_critico_ativo,qualidade_pct,inspecao_score,cobertura_pct,minutos_desde_telemetria,saude,risco,prioridade_esperada,comunicacao,interrupcao_autorizada_ativa
+CFTV-001,2026-12-01T12:00:00Z,operacional,100,1,0,0,nao,100,100,100,2,97,1.2,P4,disponivel,nao
+PMV-002,2026-12-01T12:00:00Z,degradado,95,2,1,0,nao,80,60,100,2,76.5,23.5,P2,disponivel,nao
+SAT-003,2026-12-01T12:00:00Z,indisponivel,50,0,2,1,sim,40,0,100,2,28,57.6,P1,disponivel,nao

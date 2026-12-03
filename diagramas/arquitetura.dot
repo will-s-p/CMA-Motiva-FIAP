@@ -1,0 +1,17 @@
+digraph CMA {
+ graph [bgcolor="white", rankdir=TB, pad=.25, nodesep=.28, ranksep=.45, label="CMA | Arquitetura proposta", labelloc=t, fontsize=24, fontname="DejaVu Sans"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=13, color="#386078", fillcolor="#EAF3F8", margin=".20,.13"];
+ edge [color="#526B7A", arrowsize=.7, fontname="DejaVu Sans", fontsize=10];
+ {rank=same; e [label="Equipamentos\nCFTV · PMV · SAT · SCA · Callbox"]; h [label="Históricos e planilhas\nAlarmes · manutenção · cadastro"];}
+ a [label="Aquisição\nCSV no MVP | API / adaptadores futuramente"];
+ v [label="Validação e padronização\nIdentidade · unidade · tempo · qualidade"];
+ q [label="Quarentena\nRegistros inválidos", fillcolor="#FCEBDF"];
+ b [label="Persistência | MySQL (InnoDB)\nCadastro · medições · alarmes · manutenção", shape=cylinder];
+ d [label="Diagnóstico | Python\nSaúde · comunicação · tendência"];
+ p [label="Motor de decisão\nRisco · criticidade · redundância · prioridade", fillcolor="#D8EEE7"];
+ r [label="Histórico de avaliações | MySQL\nEntradas · versão da regra · decisão", shape=cylinder];
+ api [label="API REST | FastAPI\nConsultas JSON · validação · revisões"];
+ u [label="Painel operacional | React\nMapa · gráficos · alertas · fila", fillcolor="#D8EEE7"];
+ m [label="Gestor / manutenção\nConfirmação e revisão justificada", fillcolor="#FFF3D8"];
+ e->a; h->a; a->v; v->b [label="válidos / SQLAlchemy"]; v->q [label="inválidos"]; b->d [label="SQLAlchemy"]; d->p; p->r [label="SQLAlchemy"]; r->api; api->u; u->m; m->api [label="revisão", constraint=false]; api->r [label="revisão via SQLAlchemy", constraint=false];
+}

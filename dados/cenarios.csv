@@ -1,0 +1,6 @@
+cenario,id_ativo,minutos_desde_telemetria,interrupcao_autorizada_ativa,falha_confirmada,redundancia_confirmada,criticidade,saude,risco,comunicacao,condicao,prioridade_esperada
+silencio_inesperado,CFTV-001,20,nao,nao,sim,2,,,indisponivel,indeterminada,P3
+silencio_planejado,CFTV-001,20,sim,nao,sim,2,,,parada_planejada,indeterminada,P4
+silencio_critico,PMV-002,20,nao,nao,nao,5,,,indisponivel,indeterminada,P1
+falha_redundante,CFTV-001,2,nao,sim,sim,2,0,40,disponivel,critica,P3
+parada_encerrada_sem_retorno,CFTV-001,20,nao,nao,sim,2,,,indisponivel,indeterminada,P3

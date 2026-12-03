@@ -1,0 +1,19 @@
+digraph F {
+ graph [bgcolor="white", rankdir=TB, pad=.25, nodesep=.27, ranksep=.35, label="CMA | Comunicação e classificação", labelloc=t, fontsize=22, fontname="DejaVu Sans"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#386078", fillcolor="#EAF3F8", margin=".14,.09"];
+ edge [color="#526B7A", fontname="DejaVu Sans", fontsize=10];
+ i [label="Receber registros e janelas de manutenção", shape=oval];
+ c [label="Comunicação dentro da tolerância?", shape=diamond];
+ j [label="Interrupção autorizada ativa?",shape=diamond];
+ p [label="Parada planejada",fillcolor="#E6E6E6"];
+ al [label="Indisponibilidade de monitoramento\nRegistrar alerta",fillcolor="#FFF0C9"];
+ ok [label="Comunicação disponível"];
+ b [label="Telemetria recente, cobertura ≥ 90%\ne dimensões válidas?", shape=diamond];
+ h [label="Calcular H"]; z [label="H indisponível"];
+ a [label="Falha funcional ou alarme\ncrítico ativo confirmado?", shape=diamond];
+ v [label="H disponível?",shape=diamond];
+ d [label="H ≥ 80?",shape=diamond]; e [label="H ≥ 60?",shape=diamond];
+ k [label="Crítica",fillcolor="#F9DBDA"]; x [label="Indeterminada",fillcolor="#E6E6E6"]; n [label="Normal",fillcolor="#D8EEE7"]; t [label="Atenção",fillcolor="#FFF0C9"];
+ f [label="Encaminhar condição, comunicação, H\ne criticidade ao motor de decisão",shape=oval];
+ i->c; c->ok [label="Sim"]; c->j [label="Não"]; j->p [label="Sim"]; j->al [label="Não"]; ok->b; p->z; al->z; b->h [label="Sim"]; b->z [label="Não"]; h->a; z->a; a->k [label="Sim"]; a->v [label="Não"]; v->x [label="Não"]; v->d [label="Sim"]; d->n [label="Sim"]; d->e [label="Não"]; e->t [label="Sim"]; e->k [label="Não"]; k->f; x->f; n->f; t->f;
+}

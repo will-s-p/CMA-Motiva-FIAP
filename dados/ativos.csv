@@ -1,0 +1,4 @@
+id_ativo,tipo,rodovia,km,sentido,latitude,longitude,criticidade,redundancia,tolerancia_comunicacao_min
+CFTV-001,CFTV,BR-116,100,crescente,-23.450,-46.600,2,sim,15
+PMV-002,PMV,BR-116,120,crescente,-23.500,-46.650,5,nao,15
+SAT-003,SAT,BR-116,145,decrescente,-23.550,-46.700,4,nao,15
